@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111b25">
+<meta name="description" content="TD-1S filament measurement and personal library manager for HueForge.">
+<title>GioTD Studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="mast">
+ <div class="brand"><img src="./assets/icon-192.png" width="42" height="42" alt=""><div><h1>GioTD Studio <small>0.2.0</small></h1><p data-i18n="subtitle">Misurazione e libreria filamenti TD-1S</p></div></div>
+ <div class="header-actions"><label class="sr" for="lang">Language</label><select id="lang" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option></select><button id="theme" class="quiet" type="button" data-i18n="light">Tema chiaro</button><button id="install" hidden type="button" data-i18n="install">Installa app</button></div>
+</header>
+<nav class="nav" aria-label="Navigation">
+ <button data-tab="measure" class="active" aria-current="page"><span data-i18n="measure">Misurazione</span></button>
+ <button data-tab="library"><span data-i18n="library">Libreria</span> <span id="navCount" class="count">0</span></button>
+ <button data-tab="catalog"><span data-i18n="catalog">Catalogo Anycubic</span></button>
+ <button data-tab="calibration"><span data-i18n="calibration">Calibrazione</span></button>
+ <button data-tab="help"><span data-i18n="help">Guida</span></button>
+</nav>
+<main>
+<div id="banner" class="banner" role="status" hidden></div>
+<section id="page-measure" class="page">
+ <section class="device panel">
+  <div class="device-top"><div><div class="eyebrow" data-i18n="device">Strumento TD-1S</div><div class="connection"><span id="deviceDot" class="dot"></span><strong id="deviceState">Non connesso</strong></div><p id="deviceHint" class="muted" data-i18n="connectHint">Chiudi HueForge prima di collegare la porta USB.</p><div class="cal-device"><span id="calQuickStatus" class="muted"></span><button id="goCalibration" class="text-button" data-i18n="calibration">Calibrazione</button></div></div>
+   <div class="actions"><button id="connect" class="primary" data-i18n="connect">Collega TD-1S</button><button id="connectAny" class="quiet" data-i18n="anyPort">Altra porta</button><button id="disconnect" disabled data-i18n="disconnect">Disconnetti</button><button id="demo" data-i18n="demo">Simulazione</button></div>
+  </div>
+  <div class="live-grid"><div class="metric"><label data-i18n="latestTD">Ultimo TD letto</label><div><strong id="liveTD">—</strong><small>mm</small></div></div>
+   <div class="metric"><label data-i18n="latestHex">HEX dal sensore</label><div class="inline"><span id="liveSwatch" class="swatch empty"></span><strong id="liveHex">—</strong></div></div>
+   <div class="metric"><label data-i18n="progress">Campioni registrati</label><div><strong id="progress">0 / 5</strong></div><progress id="progressBar" value="0" max="5" aria-label="Measurement progress"></progress></div>
+  </div>
+  <details><summary data-i18n="diagnostic">Diagnostica USB (solo lettura)</summary><div id="raw" class="raw">—</div><p class="muted" data-i18n="rawNotice">Le righe grezze sono visualizzate solo qui e non vengono salvate nelle nuove misurazioni.</p></details>
+ </section>
+ <div class="workgrid">
+ <div class="maincol">
+  <section class="panel">
+   <div class="section-head"><div><h2 data-i18n="identity">Identifica la bobina</h2><p id="editingLabel" class="muted">Nuova bobina</p></div><button id="newSpool" class="quiet" data-i18n="newSpool">Nuova bobina</button></div>
+   <div class="catalog-picker">
+    <div class="form two"><div><label for="familyPicker" data-i18n="catalogFamily">Famiglia Anycubic</label><select id="familyPicker"></select></div><div><label for="colorPicker" data-i18n="catalogColor">Colore di catalogo</label><select id="colorPicker"></select></div></div>
+    <div class="catalog-preview"><div id="pickerSwatches" class="inline"></div><span id="pickerInfo" class="muted"></span><a id="pickerSource" target="_blank" rel="noopener noreferrer" data-i18n="source">Fonte</a></div>
+    <div class="actions"><button id="applyCatalog" class="accent" data-i18n="applyCatalog">Applica alla bobina corrente</button><button id="catalogNewSpool" class="quiet" data-i18n="catalogNewSpool">Nuova bobina da catalogo</button></div>
+   </div>
+   <div class="form two">
+    <div><label for="brand" data-i18n="brand">Marca</label><input id="brand" maxlength="100" list="brandList" value="Anycubic"><datalist id="brandList"></datalist></div>
+    <div><label for="material" data-i18n="material">Materiale</label><input id="material" maxlength="50" list="materials" value="PLA"><datalist id="materials"><option>PLA</option><option>PETG</option><option>ABS</option><option>ASA</option><option>TPU</option><option>PC</option><option>PA</option><option>PET</option><option>PVA</option><option>PP</option><option>PE</option></datalist></div>
+    <div><label for="family" data-i18n="family">Famiglia commerciale</label><input id="family" maxlength="80" placeholder="PLA Basic"></div>
+    <div><label for="name" data-i18n="name">Nome filamento (esportato)</label><input id="name" maxlength="160" placeholder="PLA Basic Cyan"></div>
+    <div><label for="spool" data-i18n="spool">Lotto / ID bobina</label><input id="spool" maxlength="100" placeholder="A01"></div>
+    <div><label for="rfid" data-i18n="rfid">HEX RFID / etichetta</label><input id="rfid" maxlength="7" placeholder="#23A3C7" class="mono"><p class="muted" data-i18n="rfidHint">Incolla il codice dello slicer o dell’etichetta: ricerca esatta nel catalogo Anycubic.</p></div>
+    <div id="rfidMatchBox" class="span2 match-box" hidden><div id="rfidMatchStatus" role="status" class="muted"></div><div id="rfidMatchRows" class="match-rows"></div></div>
+    <div class="span2"><label for="official" data-i18n="official">HEX dichiarato / catalogo (uno o più, separati da virgola)</label><input id="official" maxlength="100" placeholder="#23A3C7" class="mono"></div>
+    <div class="span2"><label for="notes" data-i18n="notes">Note (facoltative)</label><textarea id="notes" rows="2" maxlength="1000"></textarea></div>
+   </div>
+   <div id="hexWarning" class="notice" hidden></div>
+   <div id="editActions" hidden><div class="actions"><button id="saveChanges" class="primary" data-i18n="saveChanges">Salva modifiche</button><button id="restoreProfile" class="quiet" data-i18n="restoreProfile">Ripristina dati salvati</button></div><p class="muted" data-i18n="editHint">Modifica anagrafica, TD e colore finale senza ripetere le letture. Lo storico viene conservato.</p></div>
+  </section>
+  <section class="panel">
+   <div class="section-head"><div><h2 data-i18n="series">Serie di misure</h2><p id="seriesMode" class="muted">Nuova serie</p></div><button id="newSeries" class="quiet" data-i18n="newSeries">Nuova serie</button></div>
+   <div id="historyBox" class="form" hidden><div><label for="history" data-i18n="history">Rivedi una serie salvata</label><select id="history"></select></div></div>
+   <div class="form two"><div><label for="target" data-i18n="target">Numero letture</label><input id="target" type="number" min="1" max="30" step="1" value="5"></div><div><label for="tolerance" data-i18n="tolerance">Escursione max proposta (mm)</label><input id="tolerance" type="number" min="0.01" max="100" step="0.01" value="0.30"></div></div>
+   <div id="guide" class="guide" role="status">Estrai il filamento, avvia la lettura 1 e inserisci il capo A.</div>
+   <div id="steps" class="steps"></div>
+   <div class="actions"><button id="arm" class="primary" data-i18n="arm">Avvia lettura</button><button id="capture" class="accent" disabled data-i18n="capture">Registra lettura</button><button id="cancel" disabled data-i18n="cancel">Annulla attesa</button><button id="undo" class="quiet" disabled data-i18n="undo">Rimuovi ultima</button></div>
+   <div class="table-wrap"><table><thead><tr><th data-i18n="reading">Lettura</th><th data-i18n="end">Capo</th><th>TD (mm)</th><th>HEX</th><th data-i18n="time">Ora</th></tr></thead><tbody id="readingRows"></tbody></table></div>
+   <p class="muted" data-i18n="physicalNotice">Alterna manualmente le estremità A/B. Il programma non può verificare la reinserzione fisica del campione.</p>
+  </section>
+  <section class="panel analysis-panel">
+   <h2 data-i18n="analysis">Analisi delle letture</h2>
+   <div class="chart-head"><h3 data-i18n="tdChart">Andamento TD</h3><span id="chartCount" class="muted"></span></div>
+   <svg id="tdChart" class="td-chart" viewBox="0 0 640 224" role="img" aria-label="Grafico delle misurazioni TD"></svg>
+   <div class="chart-legend"><span><i class="legend-line"></i> <span data-i18n="reading">Lettura</span></span><span><i class="legend-line median-line"></i> <span data-i18n="median">Mediana</span></span><span><i class="legend-point"></i> <span data-i18n="suspect">Da verificare</span></span></div>
+   <p id="anomalyStatus" class="muted analysis-note" role="status"></p>
+   <h3 class="analysis-title" data-i18n="colorCompare">Confronto colori</h3>
+   <div id="colorComparison" class="color-comparison"></div>
+   <p class="muted" data-i18n="rgbMeanNote">Media aritmetica RGB delle letture: indicativa, non una misura colorimetrica calibrata.</p>
+   <div id="saturationWarning" class="notice" role="status" hidden></div>
+   <details id="sessionCompareBox" hidden><summary data-i18n="sessionCompare">Confronta serie archiviate della bobina</summary>
+    <div class="table-wrap"><table class="session-table"><thead><tr><th data-i18n="date">Data</th><th data-i18n="reading">Letture</th><th data-i18n="min">Min</th><th data-i18n="max">Max</th><th data-i18n="mean">Media</th><th data-i18n="median">Mediana</th><th data-i18n="stdDev">Dev. std.</th><th data-i18n="rangeLabel">Escursione</th><th data-i18n="actions">Azioni</th></tr></thead><tbody id="sessionCompareRows"></tbody></table></div>
+   </details>
+  </section>
+ </div>
+ <aside class="rightcol">
+  <section class="panel result">
+   <h2 data-i18n="results">Risultati e scelta finale</h2>
+   <div id="qualityBox" class="quality"><strong id="qualityLabel">In attesa</strong><span id="qualityDetail">—</span></div>
+   <div class="result-grid"><div><label data-i18n="min">Minimo</label><strong id="statMin">—</strong></div><div><label data-i18n="max">Massimo</label><strong id="statMax">—</strong></div><div><label data-i18n="mean">Media</label><strong id="statMean">—</strong></div><div><label data-i18n="median">Mediana</label><strong id="statMedian">—</strong></div><div><label data-i18n="stdDev">Deviazione standard</label><strong id="statStdDev">—</strong></div><div><label data-i18n="rangeLabel">Escursione</label><strong id="statRange">—</strong></div></div>
+   <p class="muted" data-i18n="toleranceNote">Soglia di lavoro modificabile, non specifica di precisione del TD-1S.</p><p class="muted" data-i18n="stdDevNote">Deviazione standard campionaria (n−1), disponibile da due letture.</p>
+   <div class="form"><div><label for="tdMethod" data-i18n="chooseTD">TD da salvare</label><select id="tdMethod"><option value="median" data-i18n="medianSuggested">Mediana (consigliata)</option><option value="mean" data-i18n="mean">Media</option><option value="min" data-i18n="min">Minimo</option><option value="max" data-i18n="max">Massimo</option><option value="custom" data-i18n="custom">Personalizzato</option><option value="imported" data-i18n="stored">Valore archiviato</option></select></div><div id="customTDBox" hidden><label for="customTD" data-i18n="customTD">TD personalizzato (mm)</label><input id="customTD" type="number" min="0.001" max="100" step="0.001"></div>
+    <div><label for="hexMethod" data-i18n="chooseHex">Colore da salvare</label><select id="hexMethod"></select></div><div id="customHexBox" hidden><label for="customHex" data-i18n="customHex">HEX personalizzato</label><div class="inline"><input id="customHex" maxlength="7" placeholder="#23A3C7" class="mono"><input id="colorInput" type="color" value="#23A3C7" aria-label="Color picker"></div></div></div>
+   <div class="final-preview"><span id="chosenSwatch" class="swatch large empty"></span><div><label data-i18n="chosen">Profilo per HueForge</label><strong id="chosenTD">— mm</strong><span id="chosenHex" class="mono">—</span></div></div>
+   <button id="save" class="primary full" disabled data-i18n="save">Salva nella libreria</button>
+   <p id="saveHint" class="muted" data-i18n="saveHint">Le letture e i criteri di scelta restano nello storico.</p>
+  </section>
+  <section class="panel concise"><h3 data-i18n="quick">Backup e HueForge</h3><div class="actions"><button id="goLibrary" data-i18n="goLibrary">Apri libreria</button><button id="quickBackup" class="quiet" data-i18n="backup">Backup completo</button></div></section>
+ </aside>
+ </div>
+</section>
+<section id="page-library" class="page" hidden>
+ <div class="section-title"><div><h2 data-i18n="library">Libreria personale</h2><p class="muted" id="librarySummary"></p></div><button id="libraryNew" class="primary" data-i18n="newSpool">Nuova bobina</button></div>
+ <div class="panel">
+  <div class="form three"><div><label for="libSearch" data-i18n="search">Cerca marca, colore, HEX o lotto</label><input id="libSearch" type="search"></div><div><label for="libMaterial" data-i18n="material">Materiale</label><select id="libMaterial"></select></div><div><label for="libStatus" data-i18n="filter">Filtro</label><select id="libStatus"><option value="all" data-i18n="all">Tutti</option><option value="measured" data-i18n="measured">Misurati TD-1S</option><option value="imported" data-i18n="imported">Altre fonti</option></select></div></div>
+  <div class="actions library-actions"><label class="checkbox"><input id="selectAll" type="checkbox"><span data-i18n="selectVisible">Seleziona visibili</span></label><span id="selectedCount" class="muted"></span><button id="exportSelected" class="accent" data-i18n="exportSelected">Esporta selezionati HueForge</button><button id="exportAll" class="accent" data-i18n="exportAll">Esporta tutti HueForge</button><button id="exportCSV" data-i18n="csv">Esporta CSV</button><button id="backup" data-i18n="backup">Backup completo</button><label class="button quiet file-label"><span data-i18n="import">Importa JSON</span><input id="importFile" type="file" accept=".json,application/json"></label></div>
+  <div class="table-wrap"><table class="library-table"><thead><tr><th></th><th data-i18n="filament">Filamento</th><th data-i18n="spool">Lotto</th><th>TD (mm)</th><th>HEX</th><th data-i18n="source">Fonte</th><th data-i18n="actions">Azioni</th></tr></thead><tbody id="libRows"></tbody></table></div>
+  <p class="muted" data-i18n="backupNote">Il backup completo include tutte le serie; il JSON HueForge contiene solo i profili scelti.</p>
+ </div>
+</section>
+<section id="page-catalog" class="page" hidden>
+ <div class="section-title"><div><h2 data-i18n="catalog">Catalogo Anycubic</h2><p id="catalogSummary" class="muted"></p></div><a class="button quiet" href="./catalog.json" download="GioTD_catalog_Anycubic.json" data-i18n="downloadCatalog">Scarica catalogo JSON</a></div>
+ <div class="panel"><div class="form two"><div><label for="catalogSearch" data-i18n="searchCatalog">Cerca colore o HEX</label><input id="catalogSearch" type="search"></div><div><label for="catalogFilter" data-i18n="family">Famiglia</label><select id="catalogFilter"></select></div></div><p id="catalogNotice" class="muted"></p><div id="catalogGrid" class="catalog-grid"></div></div>
+</section>
+<section id="page-calibration" class="page" hidden>
+ <div class="section-title"><div><h2 data-i18n="calibration">Calibrazione</h2><p class="muted" data-i18n="calSubtitle">Registro locale delle calibrazioni e delle misure di controllo.</p></div><button id="calBackup" data-i18n="backup">Backup completo</button></div>
+ <div class="cal-grid">
+  <section class="panel">
+   <h2 data-i18n="calStatusTitle">Ultima calibrazione dichiarata</h2>
+   <div class="cal-status" id="calStatus"><strong id="calLast">—</strong><span id="calStatusText" class="muted"></span></div>
+   <div class="form two"><div><label for="calReminder" data-i18n="calReminder">Promemoria (giorni, 0 = disattivato)</label><input id="calReminder" type="number" min="0" max="3650" step="1" value="30"></div><div class="align-end"><button id="saveReminder" class="quiet" data-i18n="saveReminder">Salva promemoria</button></div></div>
+   <p class="muted" data-i18n="calReminderNote">Intervallo personale proposto, non prescritto dal produttore. Il promemoria è visibile quando apri l'app.</p>
+   <h3 class="analysis-title" data-i18n="calGuide">Guida e risorse ufficiali</h3><button id="calDisconnect" class="quiet" disabled data-i18n="disconnect">Disconnetti</button>
+   <ol class="cal-guide">
+    <li data-i18n="calStep1">Disconnetti GioTD Studio per liberare la porta USB.</li>
+    <li data-i18n="calStep2">Usa HueForge o il TD1 Interface Tool ufficiale; verifica modello e firmware e segui le istruzioni AJAX-3D per LED/lux/RGB.</li>
+    <li data-i18n="calStep3">Esegui le eventuali misure di controllo e registra soltanto le operazioni effettivamente svolte.</li>
+   </ol>
+   <div class="source-links"><a href="https://ajax-3d.com/resources/" target="_blank" rel="noopener noreferrer" data-i18n="calOfficialTool">Risorse e TD1 Interface Tool</a><a href="https://ajax-3d.com/td1-td1s-color-calibration-guide/" target="_blank" rel="noopener noreferrer" data-i18n="calOfficialColor">Guida ufficiale calibrazione colore</a><a href="https://ajax-3d.com/td-1-hueforge-user-guide/" target="_blank" rel="noopener noreferrer" data-i18n="calOfficialHue">Guida ufficiale TD-1 / HueForge</a></div>
+   <p class="notice" data-i18n="calManualNotice">GioTD Studio non modifica il firmware, non esegue la calibrazione e non certifica l'accuratezza del dispositivo. Il registro è compilato dall'utente.</p>
+  </section>
+  <section class="panel">
+   <div class="section-head"><div><h2 id="calFormTitle">Registra operazione</h2><p class="muted" data-i18n="calEntryHint">Calibrazione svolta oppure verifica su un campione di riferimento.</p></div></div>
+   <div class="form two">
+    <div><label for="calDate" data-i18n="date">Data</label><input id="calDate" type="date" required></div>
+    <div><label for="calType" data-i18n="calType">Operazione</label><select id="calType"><option value="lux" data-i18n="cal_lux">Calibrazione lux</option><option value="rgb" data-i18n="cal_rgb">Calibrazione RGB</option><option value="luxRgb" data-i18n="cal_luxRgb">Calibrazione lux + RGB</option><option value="led" data-i18n="cal_led">Ricalibrazione LED</option><option value="other" data-i18n="cal_other">Altra calibrazione</option><option value="check" data-i18n="cal_check">Misura di controllo</option></select></div>
+    <div><label for="calDevice" data-i18n="calDevice">Strumento / ID (facoltativo)</label><input id="calDevice" maxlength="100" placeholder="TD-1S"></div>
+    <div><label for="calFirmware" data-i18n="calFirmware">Firmware (facoltativo)</label><input id="calFirmware" maxlength="80"></div>
+    <div id="checkFields" class="span2 check-fields" hidden>
+     <div><label for="calReference" data-i18n="calReference">Filamento di riferimento</label><input id="calReference" maxlength="160"></div>
+     <div class="form two"><div><label for="calExpected" data-i18n="calExpected">TD riferimento (mm, opzionale)</label><input id="calExpected" type="number" min="0.001" max="100" step="0.001"></div><div><label for="calMeasured" data-i18n="calMeasured">TD misurato (mm)</label><input id="calMeasured" type="number" min="0.001" max="100" step="0.001"></div></div>
+     <p id="calDelta" class="muted"></p><button id="useLatestTD" class="quiet" data-i18n="useLatestTD">Usa ultimo TD reale</button>
+    </div>
+    <div class="span2"><label for="calNotes" data-i18n="notes">Note (facoltative)</label><textarea id="calNotes" maxlength="1000" rows="3"></textarea></div>
+   </div>
+   <div class="actions"><button id="saveCalibration" class="primary" data-i18n="saveCalibration">Registra</button><button id="cancelCalibration" class="quiet" data-i18n="calReset">Azzera modulo</button></div>
+  </section>
+ </div>
+ <section class="panel">
+  <div class="section-head"><h2 data-i18n="calHistory">Storico calibrazioni e controlli</h2><span id="calCount" class="muted"></span></div>
+  <div class="table-wrap"><table class="cal-table"><thead><tr><th data-i18n="date">Data</th><th data-i18n="calType">Operazione</th><th data-i18n="calDeviceShort">Strumento</th><th data-i18n="calReference">Riferimento</th><th data-i18n="calExpected">TD riferimento</th><th data-i18n="calMeasured">TD misurato</th><th>Δ TD</th><th data-i18n="notes">Note</th><th data-i18n="actions">Azioni</th></tr></thead><tbody id="calRows"></tbody></table></div>
+ </section>
+</section>
+<section id="page-help" class="page" hidden>
+ <div class="panel help"><h2 data-i18n="help">Guida</h2><div id="helpContent"></div></div>
+</section>
+</main>
+<footer><span data-i18n="footer">Progetto indipendente. Non affiliato a Anycubic, HueForge o al produttore del TD-1S.</span><span data-i18n="privacy">Dati delle misure conservati localmente.</span></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

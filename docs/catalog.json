@@ -1,0 +1,2388 @@
+{
+  "brand": "Anycubic",
+  "version": "2026-12-21",
+  "families": [
+    {
+      "id": "pla-basic",
+      "name": "PLA Basic",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-filament",
+      "colors": [
+        {
+          "id": "1-1",
+          "name": "Clear",
+          "hexes": [],
+          "kind": "unknown"
+        },
+        {
+          "id": "1-2",
+          "name": "White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-3",
+          "name": "Mia White",
+          "hexes": [
+            "#F1E9E0"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-4",
+          "name": "Mia Pink",
+          "hexes": [
+            "#FAD6C6"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-5",
+          "name": "Peach Pink",
+          "hexes": [
+            "#FFC196"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-6",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-7",
+          "name": "Gold",
+          "hexes": [
+            "#FFB81C"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-8",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-9",
+          "name": "Pink",
+          "hexes": [
+            "#FF8DA1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-10",
+          "name": "Magenta",
+          "hexes": [
+            "#CF4F80"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-11",
+          "name": "Texture Red",
+          "hexes": [
+            "#EF3340"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-12",
+          "name": "Red",
+          "hexes": [
+            "#CE3845"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-13",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-14",
+          "name": "Interstellar Violet",
+          "hexes": [
+            "#5B618F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-15",
+          "name": "Cyan",
+          "hexes": [
+            "#23A3C7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-16",
+          "name": "Tropical Turquoise",
+          "hexes": [
+            "#009CBD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-17",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-18",
+          "name": "Spring Leaf",
+          "hexes": [
+            "#89A84F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-19",
+          "name": "Olive Green",
+          "hexes": [
+            "#658946"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-20",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-21",
+          "name": "Beige",
+          "hexes": [
+            "#D4B996"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-22",
+          "name": "Brown",
+          "hexes": [
+            "#927968"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-23",
+          "name": "Bronze",
+          "hexes": [
+            "#7C4D3A"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-24",
+          "name": "Light Grey",
+          "hexes": [
+            "#DAD9DB"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-25",
+          "name": "Grey",
+          "hexes": [
+            "#B1B3B3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-26",
+          "name": "Texture Silver",
+          "hexes": [
+            "#8A8D8F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-27",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-28",
+          "name": "Blue Grey",
+          "hexes": [
+            "#768692"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "1-29",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-silk",
+      "name": "PLA Silk",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/silk-pla-filament",
+      "colors": [
+        {
+          "id": "2-1",
+          "name": "Gold",
+          "hexes": [
+            "#D19000"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-2",
+          "name": "Silver",
+          "hexes": [
+            "#8D9093"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-3",
+          "name": "Copper",
+          "hexes": [
+            "#AF5C37"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-4",
+          "name": "White",
+          "hexes": [
+            "#E9E9E7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-5",
+          "name": "Blue",
+          "hexes": [
+            "#0067B9"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-6",
+          "name": "Green",
+          "hexes": [
+            "#52D2BC"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-7",
+          "name": "Pink",
+          "hexes": [
+            "#FCAFC0"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-8",
+          "name": "Purple",
+          "hexes": [
+            "#8B84D7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-9",
+          "name": "Shiny Gold",
+          "hexes": [
+            "#F2A900"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-10",
+          "name": "Christmas Red",
+          "hexes": [
+            "#D22630"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-11",
+          "name": "Christmas Green",
+          "hexes": [
+            "#008755"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "2-12",
+          "name": "Rainbow-16m",
+          "hexes": [
+            "#FF41B8",
+            "#F1C400",
+            "#00B74F",
+            "#B669FF"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "2-13",
+          "name": "Gold (previous edition)",
+          "hexes": [
+            "#F1B434"
+          ],
+          "kind": "legacy"
+        },
+        {
+          "id": "2-14",
+          "name": "Silver (previous edition)",
+          "hexes": [
+            "#768692"
+          ],
+          "kind": "legacy"
+        },
+        {
+          "id": "2-15",
+          "name": "Copper (previous edition)",
+          "hexes": [
+            "#AC7052"
+          ],
+          "kind": "legacy"
+        },
+        {
+          "id": "2-16",
+          "name": "White (previous edition)",
+          "hexes": [
+            "#D9D9D6"
+          ],
+          "kind": "legacy"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-matte",
+      "name": "PLA Matte",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/matte-pla-filament",
+      "colors": [
+        {
+          "id": "3-1",
+          "name": "White",
+          "hexes": [
+            "#F1F0ED"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-2",
+          "name": "Bone White",
+          "hexes": [
+            "#EFEDE3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-3",
+          "name": "Yellow",
+          "hexes": [
+            "#FFE17F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-4",
+          "name": "Orange",
+          "hexes": [
+            "#FF9351"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-5",
+          "name": "Red",
+          "hexes": [
+            "#DF484F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-6",
+          "name": "Sakura Pink",
+          "hexes": [
+            "#F4C1E1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-7",
+          "name": "Purple",
+          "hexes": [
+            "#AE96D4"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-8",
+          "name": "Apple Green",
+          "hexes": [
+            "#B9E972"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-9",
+          "name": "Green",
+          "hexes": [
+            "#71C973"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-10",
+          "name": "Ice Blue",
+          "hexes": [
+            "#8AD8ED"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-11",
+          "name": "Sky Blue",
+          "hexes": [
+            "#7ECCEE"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-12",
+          "name": "Blue",
+          "hexes": [
+            "#1366A0"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-13",
+          "name": "Desert Tan",
+          "hexes": [
+            "#DCCAA9"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-14",
+          "name": "Latte Brown",
+          "hexes": [
+            "#E2C6A5"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-15",
+          "name": "Caramel",
+          "hexes": [
+            "#C4A981"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-16",
+          "name": "Dark Brown",
+          "hexes": [
+            "#A38E80"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-17",
+          "name": "Chocolate Brown",
+          "hexes": [
+            "#746759"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-18",
+          "name": "Grey",
+          "hexes": [
+            "#8E939B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-19",
+          "name": "Nardo Grey",
+          "hexes": [
+            "#898B8E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-20",
+          "name": "Dark Green",
+          "hexes": [
+            "#68724D"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-21",
+          "name": "Dark Blue",
+          "hexes": [
+            "#375172"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "3-22",
+          "name": "Black",
+          "hexes": [
+            "#484A49"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-basic-refill",
+      "name": "PLA Basic Refill",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-basic-refill",
+      "colors": [
+        {
+          "id": "4-1",
+          "name": "Clear",
+          "hexes": [],
+          "kind": "unknown"
+        },
+        {
+          "id": "4-2",
+          "name": "White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-3",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-4",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-5",
+          "name": "Red",
+          "hexes": [
+            "#CE3845"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-6",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-7",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-8",
+          "name": "Brown",
+          "hexes": [
+            "#927968"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-9",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-10",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-11",
+          "name": "Beige",
+          "hexes": [
+            "#D4B996"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-12",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-13",
+          "name": "Tropical Turquoise",
+          "hexes": [
+            "#009CBD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-14",
+          "name": "Spring Leaf",
+          "hexes": [
+            "#89A84F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-15",
+          "name": "Magenta",
+          "hexes": [
+            "#CF4F80"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-16",
+          "name": "Pink",
+          "hexes": [
+            "#FF8DA1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-17",
+          "name": "Cyan",
+          "hexes": [
+            "#23A3C7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-18",
+          "name": "Peach Pink",
+          "hexes": [
+            "#FFC196"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-19",
+          "name": "Interstellar Violet",
+          "hexes": [
+            "#5B618F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-20",
+          "name": "Texture Silver",
+          "hexes": [
+            "#8A8D8F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "4-21",
+          "name": "Grey",
+          "hexes": [
+            "#B1B3B3"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla",
+      "name": "PLA+",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-plus-filament",
+      "colors": [
+        {
+          "id": "5-1",
+          "name": "White (table)",
+          "hexes": [
+            "#FFFFFF"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-2",
+          "name": "White (product selector)",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "variant"
+        },
+        {
+          "id": "5-3",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-4",
+          "name": "Peach Pink",
+          "hexes": [
+            "#FFC196"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-5",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-6",
+          "name": "Pink",
+          "hexes": [
+            "#FF8DA1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-7",
+          "name": "Red",
+          "hexes": [
+            "#C8102E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-8",
+          "name": "Bright Red",
+          "hexes": [
+            "#E10600"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-9",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-10",
+          "name": "Interstellar Violet",
+          "hexes": [
+            "#5B618F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-11",
+          "name": "Tropical Turquoise",
+          "hexes": [
+            "#009CBD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-12",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-13",
+          "name": "Green Flash",
+          "hexes": [
+            "#75CB5D"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-14",
+          "name": "Spring Leaf",
+          "hexes": [
+            "#89A84F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-15",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-16",
+          "name": "Beige",
+          "hexes": [
+            "#D4B996"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-17",
+          "name": "Brown",
+          "hexes": [
+            "#927968"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-18",
+          "name": "Grey",
+          "hexes": [
+            "#B1B3B3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-19",
+          "name": "Texture Silver",
+          "hexes": [
+            "#8A8D8F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-20",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "5-21",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-refill",
+      "name": "PLA+ Refill",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-plus-refill",
+      "colors": [
+        {
+          "id": "6-1",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-2",
+          "name": "White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-3",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-4",
+          "name": "Red",
+          "hexes": [
+            "#C8102E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-5",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-6",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-7",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-8",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-9",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "6-10",
+          "name": "Pink",
+          "hexes": [
+            "#FF8DA1"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-high-speed",
+      "name": "PLA High Speed",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/high-speed-pla-filament",
+      "colors": [
+        {
+          "id": "7-1",
+          "name": "Pearl Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-2",
+          "name": "Bright White",
+          "hexes": [
+            "#F1F0ED"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-3",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-4",
+          "name": "Bright Red",
+          "hexes": [
+            "#E10600"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-5",
+          "name": "Dazzling Blue",
+          "hexes": [
+            "#3E55AB"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-6",
+          "name": "Classic Green",
+          "hexes": [
+            "#3DB24E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-7",
+          "name": "Vibrant Orange",
+          "hexes": [
+            "#FF7338"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-8",
+          "name": "Vibrant Yellow",
+          "hexes": [
+            "#FDDB27"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-9",
+          "name": "Purple Opulence",
+          "hexes": [
+            "#695FA2"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "7-10",
+          "name": "Strawberry Pink",
+          "hexes": [
+            "#F88192"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-special",
+      "name": "PLA Special",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-basic-special-color-filament",
+      "colors": [
+        {
+          "id": "8-1",
+          "name": "Peach Pink",
+          "hexes": [
+            "#FFC196"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "8-2",
+          "name": "Interstellar Violet",
+          "hexes": [
+            "#5B618F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "8-3",
+          "name": "Tropical Turquoise",
+          "hexes": [
+            "#009CBD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "8-4",
+          "name": "Spring Leaf",
+          "hexes": [
+            "#89A84F"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-translucent",
+      "name": "PLA Translucent",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-translucent",
+      "colors": [
+        {
+          "id": "9-1",
+          "name": "Translucent Pink",
+          "hexes": [
+            "#FFA3B5"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "9-2",
+          "name": "Translucent Orange",
+          "hexes": [
+            "#FF671F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "9-3",
+          "name": "Translucent Red",
+          "hexes": [
+            "#BA0C2F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "9-4",
+          "name": "Translucent Blue",
+          "hexes": [
+            "#0033A0"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "9-5",
+          "name": "Translucent Purple",
+          "hexes": [
+            "#84329B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "9-6",
+          "name": "Translucent Black",
+          "hexes": [
+            "#332F21"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-silk-dual-tri-color",
+      "name": "PLA Silk Dual / Tri-Color",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/silk-pla-dual-tri-color-filament",
+      "colors": [
+        {
+          "id": "10-1",
+          "name": "Black Gold",
+          "hexes": [
+            "#212721",
+            "#C8B643"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-2",
+          "name": "Black Blue",
+          "hexes": [
+            "#212721",
+            "#003594"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-3",
+          "name": "Black Green",
+          "hexes": [
+            "#212721",
+            "#006F44"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-4",
+          "name": "Black Purple",
+          "hexes": [
+            "#212721",
+            "#7249C7"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-5",
+          "name": "Pink Gold",
+          "hexes": [
+            "#F67599",
+            "#F2A900"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-6",
+          "name": "Red Gold",
+          "hexes": [
+            "#D22630",
+            "#FFC600"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-7",
+          "name": "Red Blue",
+          "hexes": [
+            "#E63888",
+            "#003594"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-8",
+          "name": "Blue Green",
+          "hexes": [
+            "#003594",
+            "#006F44"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-9",
+          "name": "Black Red",
+          "hexes": [
+            "#212721",
+            "#D22630"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-10",
+          "name": "Blue Green Purple",
+          "hexes": [
+            "#003594",
+            "#006F44",
+            "#452B6F"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-11",
+          "name": "Red Yellow Green",
+          "hexes": [
+            "#D22630",
+            "#F3D03E",
+            "#006F44"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-12",
+          "name": "Red Blue Yellow",
+          "hexes": [
+            "#003594",
+            "#F3D03E",
+            "#D22630"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-13",
+          "name": "Pink Gold (previous edition)",
+          "hexes": [
+            "#EF60A3",
+            "#FF9E1B"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-14",
+          "name": "Red Yellow Green (previous edition)",
+          "hexes": [
+            "#E93CAC",
+            "#FF9E1B",
+            "#7ACC00"
+          ],
+          "kind": "multi"
+        },
+        {
+          "id": "10-15",
+          "name": "Blue Green Purple (previous edition)",
+          "hexes": [
+            "#0047BB",
+            "#7ACC00",
+            "#6638B6"
+          ],
+          "kind": "multi"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-metal",
+      "name": "PLA Metal",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-metal-filament",
+      "colors": [
+        {
+          "id": "11-1",
+          "name": "Metal Black",
+          "hexes": [
+            "#43403D"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "11-2",
+          "name": "Metal Blue",
+          "hexes": [
+            "#3177A3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "11-3",
+          "name": "Metal Copper",
+          "hexes": [
+            "#956C58"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "11-4",
+          "name": "Metal Champagne (table)",
+          "hexes": [
+            "#B59C70"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "11-5",
+          "name": "Metal Champagne (product selector)",
+          "hexes": [
+            "#B59C7D"
+          ],
+          "kind": "variant"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-cf",
+      "name": "PLA-CF",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-cf-filament",
+      "colors": [
+        {
+          "id": "12-1",
+          "name": "Vintage Red",
+          "hexes": [
+            "#862633"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "12-2",
+          "name": "Cowboy Blue",
+          "hexes": [
+            "#6987BC"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "12-3",
+          "name": "Lava Grey",
+          "hexes": [
+            "#4E5055"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "12-4",
+          "name": "Black",
+          "hexes": [
+            "#212322"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "12-5",
+          "name": "Fish Scale White",
+          "hexes": [
+            "#BFBFC3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "12-6",
+          "name": "Jade Green",
+          "hexes": [
+            "#18332F"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-galaxy",
+      "name": "PLA Galaxy",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-galaxy",
+      "colors": [
+        {
+          "id": "13-1",
+          "name": "Galaxy Brown",
+          "hexes": [
+            "#5E4241"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "13-2",
+          "name": "Galaxy Green",
+          "hexes": [
+            "#4E5B31"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "13-3",
+          "name": "Galaxy Blue",
+          "hexes": [
+            "#1F2A44"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "13-4",
+          "name": "Galaxy Purple",
+          "hexes": [
+            "#491D70"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-marble",
+      "name": "PLA Marble",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-marble",
+      "colors": [
+        {
+          "id": "14-1",
+          "name": "Marble White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "14-2",
+          "name": "Brick Red",
+          "hexes": [
+            "#9D4815"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pla-glow",
+      "name": "PLA Glow",
+      "material": "PLA",
+      "source": "https://store.anycubic.com/products/pla-glow",
+      "colors": [
+        {
+          "id": "15-1",
+          "name": "Glow Green",
+          "hexes": [
+            "#D7D9D2"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "15-2",
+          "name": "Glow Blue",
+          "hexes": [
+            "#ECECE7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "15-3",
+          "name": "Yellow",
+          "hexes": [
+            "#EDE939"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "15-4",
+          "name": "Blue",
+          "hexes": [
+            "#00AFD7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "15-5",
+          "name": "Green",
+          "hexes": [
+            "#2CC84D"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "petg",
+      "name": "PETG",
+      "material": "PETG",
+      "source": "https://store.anycubic.com/products/petg-filament",
+      "colors": [
+        {
+          "id": "16-1",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-2",
+          "name": "White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-3",
+          "name": "Grey",
+          "hexes": [
+            "#97999B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-4",
+          "name": "Red",
+          "hexes": [
+            "#C8102E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-5",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-6",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-7",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-8",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-9",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-10",
+          "name": "Pink",
+          "hexes": [
+            "#FB637E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-11",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-12",
+          "name": "Texture Silver",
+          "hexes": [
+            "#8A8D8F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-13",
+          "name": "Dark Grey",
+          "hexes": [
+            "#7E868A"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-14",
+          "name": "Brown",
+          "hexes": [
+            "#927968"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-15",
+          "name": "Beige",
+          "hexes": [
+            "#D4B996"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-16",
+          "name": "Peanut Brown",
+          "hexes": [
+            "#A9754F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-17",
+          "name": "Cream",
+          "hexes": [
+            "#F9DFB9"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-18",
+          "name": "Lake Blue",
+          "hexes": [
+            "#0084D4"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-19",
+          "name": "Forest Green",
+          "hexes": [
+            "#43523B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "16-20",
+          "name": "Lime Green",
+          "hexes": [
+            "#78D64B"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "petg-refill",
+      "name": "PETG Refill",
+      "material": "PETG",
+      "source": "https://store.anycubic.com/products/petg-refill",
+      "colors": [
+        {
+          "id": "17-1",
+          "name": "Clear",
+          "hexes": [],
+          "kind": "unknown"
+        },
+        {
+          "id": "17-2",
+          "name": "White",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-3",
+          "name": "Grey",
+          "hexes": [
+            "#97999B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-4",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-5",
+          "name": "Yellow",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-6",
+          "name": "Orange",
+          "hexes": [
+            "#FF7F32"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-7",
+          "name": "Red",
+          "hexes": [
+            "#C8102E"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-8",
+          "name": "Green",
+          "hexes": [
+            "#009639"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-9",
+          "name": "Purple",
+          "hexes": [
+            "#6A6DCD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-10",
+          "name": "Blue",
+          "hexes": [
+            "#003594"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "17-11",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "petg-translucent",
+      "name": "PETG Translucent",
+      "material": "PETG",
+      "source": "https://store.anycubic.com/products/petg-filament-translucent",
+      "colors": [
+        {
+          "id": "18-1",
+          "name": "Clear",
+          "hexes": [
+            "#EFF0F1"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-2",
+          "name": "Translucent Pink",
+          "hexes": [
+            "#F8C1B8"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-3",
+          "name": "Translucent Orange",
+          "hexes": [
+            "#FF8F1C"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-4",
+          "name": "Translucent Green",
+          "hexes": [
+            "#7CE0D3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-5",
+          "name": "Translucent Blue",
+          "hexes": [
+            "#69B3E7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-6",
+          "name": "Translucent Purple",
+          "hexes": [
+            "#D7A9E3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-7",
+          "name": "Translucent Brown",
+          "hexes": [
+            "#CDA077"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-8",
+          "name": "Translucent Olive",
+          "hexes": [
+            "#78874D"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "18-9",
+          "name": "Translucent Grey",
+          "hexes": [
+            "#6A6C6E"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "petg-cf",
+      "name": "PETG-CF",
+      "material": "PETG",
+      "source": "https://store.anycubic.com/products/petg-cf-filament",
+      "colors": [
+        {
+          "id": "19-1",
+          "name": "Syrup Brown",
+          "hexes": [
+            "#99403A"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "19-2",
+          "name": "Indigo Blue",
+          "hexes": [
+            "#0E4174"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "19-3",
+          "name": "Titanium Grey",
+          "hexes": [
+            "#545358"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "19-4",
+          "name": "Black",
+          "hexes": [
+            "#2D2926"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "abs",
+      "name": "ABS",
+      "material": "ABS",
+      "source": "https://store.anycubic.com/products/abs-filament",
+      "colors": [
+        {
+          "id": "20-1",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-2",
+          "name": "White",
+          "hexes": [
+            "#ECECE7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-3",
+          "name": "Grey",
+          "hexes": [
+            "#A7A8AA"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-4",
+          "name": "Red",
+          "hexes": [
+            "#D6001C"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-5",
+          "name": "Orange",
+          "hexes": [
+            "#FF671F"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-6",
+          "name": "Yellow",
+          "hexes": [
+            "#FFE900"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-7",
+          "name": "Green",
+          "hexes": [
+            "#00B140"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-8",
+          "name": "Blue",
+          "hexes": [
+            "#00239C"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-9",
+          "name": "Deep Sea Blue",
+          "hexes": [
+            "#002B49"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-10",
+          "name": "Texture Grey",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-11",
+          "name": "Lavender",
+          "hexes": [
+            "#7248BD"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-12",
+          "name": "Khaki",
+          "hexes": [
+            "#D7BB77"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-13",
+          "name": "Olive Green",
+          "hexes": [
+            "#658946"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-14",
+          "name": "Horizon Blue",
+          "hexes": [
+            "#00A3EA"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "20-15",
+          "name": "Navy Blue",
+          "hexes": [
+            "#0C2340"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "asa",
+      "name": "ASA",
+      "material": "ASA",
+      "source": "https://store.anycubic.com/products/asa-filament",
+      "colors": [
+        {
+          "id": "21-1",
+          "name": "Black (table)",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "21-2",
+          "name": "Black (product selector)",
+          "hexes": [
+            "#101921"
+          ],
+          "kind": "variant"
+        },
+        {
+          "id": "21-3",
+          "name": "Ivory",
+          "hexes": [
+            "#EFEDE3"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "21-4",
+          "name": "Grey (table)",
+          "hexes": [
+            "#75787B"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "21-5",
+          "name": "Grey (product selector)",
+          "hexes": [
+            "#888B95"
+          ],
+          "kind": "variant"
+        },
+        {
+          "id": "21-6",
+          "name": "Red",
+          "hexes": [
+            "#EE2737"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "21-7",
+          "name": "Deep Sea Blue",
+          "hexes": [
+            "#002B49"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "21-8",
+          "name": "Olive Green",
+          "hexes": [
+            "#658946"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "tpu-95a",
+      "name": "TPU 95A",
+      "material": "TPU",
+      "source": "https://store.anycubic.com/products/tpu-filament",
+      "colors": [
+        {
+          "id": "22-1",
+          "name": "Black",
+          "hexes": [
+            "#212721"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-2",
+          "name": "Grey",
+          "hexes": [
+            "#63666A"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-3",
+          "name": "Clear",
+          "hexes": [
+            "#FFFFFF"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-4",
+          "name": "Red (table)",
+          "hexes": [
+            "#D22630"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-5",
+          "name": "Red (product selector)",
+          "hexes": [
+            "#C8102E"
+          ],
+          "kind": "variant"
+        },
+        {
+          "id": "22-6",
+          "name": "Blue (table / translucent)",
+          "hexes": [
+            "#005EB8"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-7",
+          "name": "Blue (product selector)",
+          "hexes": [
+            "#0091DA"
+          ],
+          "kind": "variant"
+        },
+        {
+          "id": "22-8",
+          "name": "Milky White",
+          "hexes": [
+            "#E9E9E7"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "22-9",
+          "name": "Yellow (product selector)",
+          "hexes": [
+            "#F3E500"
+          ],
+          "kind": "variant"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "tpu-68d",
+      "name": "TPU 68D",
+      "material": "TPU",
+      "source": "https://store.anycubic.com/products/tpu-68d",
+      "colors": [
+        {
+          "id": "23-1",
+          "name": "Yellow",
+          "hexes": [
+            "#F7EA48"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-2",
+          "name": "Red",
+          "hexes": [
+            "#E10600"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-3",
+          "name": "Blue",
+          "hexes": [
+            "#5E93DB"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-4",
+          "name": "Neon Green",
+          "hexes": [
+            "#97D700"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-5",
+          "name": "White",
+          "hexes": [
+            "#F1F0ED"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-6",
+          "name": "Grey",
+          "hexes": [
+            "#969393"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "23-7",
+          "name": "Black",
+          "hexes": [
+            "#101820"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pet-cf",
+      "name": "PET-CF",
+      "material": "PET",
+      "source": "https://store.anycubic.com/products/pet-cf",
+      "colors": [
+        {
+          "id": "24-1",
+          "name": "Black",
+          "hexes": [
+            "#212322"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pa6-cf",
+      "name": "PA6-CF",
+      "material": "PA",
+      "source": "https://store.anycubic.com/products/pa6-cf",
+      "colors": [
+        {
+          "id": "25-1",
+          "name": "Black",
+          "hexes": [
+            "#212322"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pc",
+      "name": "PC",
+      "material": "PC",
+      "source": "https://store.anycubic.com/products/pc-filament",
+      "colors": [
+        {
+          "id": "26-1",
+          "name": "Black",
+          "hexes": [
+            "#212322"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "26-2",
+          "name": "White",
+          "hexes": [
+            "#FFFFFF"
+          ],
+          "kind": "reference"
+        },
+        {
+          "id": "26-3",
+          "name": "Translucent White",
+          "hexes": [],
+          "kind": "unknown"
+        }
+      ],
+      "notes": {}
+    },
+    {
+      "id": "pva",
+      "name": "PVA",
+      "material": "PVA",
+      "source": "https://store.anycubic.com/products/pva",
+      "colors": [
+        {
+          "id": "27-1",
+          "name": "Natural",
+          "hexes": [
+            "#EFF4A4"
+          ],
+          "kind": "reference"
+        }
+      ],
+      "notes": {}
+    }
+  ],
+  "notice": {
+    "it": "Codici pubblicati dal produttore; non sono misure di TD né garanzia del colore reale. Alcune voci sono varianti, refill o edizioni precedenti. Per i multicolore sono riportati i singoli componenti, non un HEX equivalente.",
+    "en": "Manufacturer-published codes, not measured TD values or guarantees of actual color. Some entries are variants, refills or previous editions. Multicolor entries list individual components, not an equivalent HEX."
+  }
+}

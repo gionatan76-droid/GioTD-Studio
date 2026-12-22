@@ -1,0 +1,12 @@
+{
+ "id":"./",
+ "name":"GioTD Studio",
+ "short_name":"GioTD",
+ "description":"TD-1S filament measurements and personal library manager for HueForge",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#0e151d",
+ "theme_color":"#111b25",
+ "icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}
