@@ -1,8 +1,18 @@
-# GioTD Studio · v0.2.0 beta
+# GioTD Studio · v0.3.0 beta
 
 **IT / EN — Applicazione web indipendente per TD-1S e HueForge.** Independent web app for TD-1S and personal HueForge filament libraries.
 
-[Apri l'app / Open the app](https://gionatan76-droid.github.io/GioTD-Studio/) (disponibile dopo l'attivazione di GitHub Pages / available after Pages deployment).
+[Apri l'app / Open the app](https://gionatan76-droid.github.io/GioTD-Studio/). [Presentazione / Project introduction](https://gionatan76-droid.github.io/GioTD-Studio/presentation.html).
+
+## Novità / What's new — 0.3.0
+
+- Filtri della libreria per marca, materiale e fonte; ricerca e ordinamento per nome, TD, tonalità (neutri prima) e ultima modifica.
+- Confronto delle bobine selezionate, anche se nascoste dal filtro, sui **TD finali salvati**. Duplica anagrafica crea una nuova bobina senza misure: assegna un lotto distinto.
+- Promemoria backup predefinito 7 giorni, regolabile o disattivabile; avviso dopo modifiche alla libreria o al registro. La data indica l'avvio del download, non la verifica del file. Data e preferenze del promemoria restano nel browser.
+- Controllo della versione pubblicata all'apertura e su richiesta, pagina Informazioni, presentazione bilingue e moduli GitHub Issues per suggerimenti di catalogo e problemi. Le segnalazioni sono pubbliche, non vengono precompilate con dati personali.
+- Metadati di ricerca e sitemap. Non garantiscono l'indicizzazione. Nessun servizio a pagamento.
+- **Aggiornamento dalla 0.2.0:** esporta un backup completo, chiudi le altre schede GioTD Studio e ricarica l'app. Il sito, la chiave e lo schema di archiviazione restano invariati. Verifica la versione 0.3.0 e la libreria. La nuova funzione di controllo aggiornamenti può avvisare a partire dalle versioni successive; il controllo non invia misure.
+- English: brand/material/source filters, hue/TD/name/date sorting, comparison of saved spools, backup reminder (7 days by default, configurable), version check, public issue templates and a bilingual introduction. Export a full backup before updating, close other GioTD tabs and reopen the same URL with the same browser profile. No measurement data is sent by the app. 
 
 ## Italiano
 
@@ -33,7 +43,7 @@ Le letture e la libreria rimangono nel browser (archiviazione locale, legata a o
 
 I criteri di ripetibilità e promemoria di calibrazione sono suggerimenti di lavoro modificabili, non specifiche di accuratezza dello strumento. Consulta le [risorse ufficiali TD-1/TD-1S](https://ajax-3d.com/resources/) e la [guida calibrazione colore](https://ajax-3d.com/td1-td1s-color-calibration-guide/). Le medie RGB non sono misure colorimetriche calibrate.
 
-Versione beta: 13 test automatici (parser, simulazione USB e DOM, statistica, libreria, esportazione e registro) superati sul codice di questa versione; il collaudo con hardware reale, installazione/offline PWA e importazione effettiva nella versione di HueForge utilizzata è ancora da effettuare.
+Versione beta: 16 test automatici (parser, simulazione USB e DOM, statistica, libreria, esportazione, registro, compatibilità v0.2 e nuove funzioni v0.3) superati sul codice di questa versione; il collaudo con hardware reale, installazione/offline PWA e importazione effettiva nella versione di HueForge utilizzata è ancora da effettuare.
 
 ## English
 

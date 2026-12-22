@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111b25">
-<meta name="description" content="TD-1S filament measurement and personal library manager for HueForge.">
-<title>GioTD Studio</title>
+<meta name="description" content="Free GioTD Studio for TD-1S filament measurements and HueForge library export. Anycubic HEX catalog, multiple readings, statistics and private local library. Italiano / English.">
+<link rel="canonical" href="https://gionatan76-droid.github.io/GioTD-Studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GioTD Studio — TD-1S &amp; HueForge filament library">
+<meta property="og:description" content="Measure filament transmission distance with TD-1S, compare readings and export your own HueForge library. Anycubic catalog included.">
+<meta property="og:url" content="https://gionatan76-droid.github.io/GioTD-Studio/">
+<meta property="og:image" content="https://gionatan76-droid.github.io/GioTD-Studio/assets/icon-512.png">
+<title>GioTD Studio — TD-1S &amp; HueForge filament library</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/icon-192.png">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=0.3.0">
 </head>
 <body>
 <header class="mast">
- <div class="brand"><img src="./assets/icon-192.png" width="42" height="42" alt=""><div><h1>GioTD Studio <small>0.2.0</small></h1><p data-i18n="subtitle">Misurazione e libreria filamenti TD-1S</p></div></div>
+ <div class="brand"><img src="./assets/icon-192.png" width="42" height="42" alt=""><div><h1>GioTD Studio <small>0.3.0 beta</small></h1><p data-i18n="subtitle">Misurazione e libreria filamenti TD-1S</p></div></div>
  <div class="header-actions"><label class="sr" for="lang">Language</label><select id="lang" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option></select><button id="theme" class="quiet" type="button" data-i18n="light">Tema chiaro</button><button id="install" hidden type="button" data-i18n="install">Installa app</button></div>
 </header>
 <nav class="nav" aria-label="Navigation">
@@ -21,9 +27,12 @@
  <button data-tab="catalog"><span data-i18n="catalog">Catalogo Anycubic</span></button>
  <button data-tab="calibration"><span data-i18n="calibration">Calibrazione</span></button>
  <button data-tab="help"><span data-i18n="help">Guida</span></button>
+ <button data-tab="about"><span data-i18n="about">Informazioni</span></button>
 </nav>
 <main>
 <div id="banner" class="banner" role="status" hidden></div>
+<div id="updateNotice" class="notice notice-row" hidden><span id="updateNoticeText" role="status"></span><button id="updateOpen" class="quiet" data-i18n="updateDetails">Dettagli aggiornamento</button></div>
+<div id="backupNotice" class="notice notice-row" hidden><span id="backupNoticeText"></span><button id="backupGo" class="quiet" data-i18n="backupSettings">Backup e promemoria</button></div>
 <section id="page-measure" class="page">
  <section class="device panel">
   <div class="device-top"><div><div class="eyebrow" data-i18n="device">Strumento TD-1S</div><div class="connection"><span id="deviceDot" class="dot"></span><strong id="deviceState">Non connesso</strong></div><p id="deviceHint" class="muted" data-i18n="connectHint">Chiudi HueForge prima di collegare la porta USB.</p><div class="cal-device"><span id="calQuickStatus" class="muted"></span><button id="goCalibration" class="text-button" data-i18n="calibration">Calibrazione</button></div></div>
@@ -102,15 +111,27 @@
 <section id="page-library" class="page" hidden>
  <div class="section-title"><div><h2 data-i18n="library">Libreria personale</h2><p class="muted" id="librarySummary"></p></div><button id="libraryNew" class="primary" data-i18n="newSpool">Nuova bobina</button></div>
  <div class="panel">
-  <div class="form three"><div><label for="libSearch" data-i18n="search">Cerca marca, colore, HEX o lotto</label><input id="libSearch" type="search"></div><div><label for="libMaterial" data-i18n="material">Materiale</label><select id="libMaterial"></select></div><div><label for="libStatus" data-i18n="filter">Filtro</label><select id="libStatus"><option value="all" data-i18n="all">Tutti</option><option value="measured" data-i18n="measured">Misurati TD-1S</option><option value="imported" data-i18n="imported">Altre fonti</option></select></div></div>
-  <div class="actions library-actions"><label class="checkbox"><input id="selectAll" type="checkbox"><span data-i18n="selectVisible">Seleziona visibili</span></label><span id="selectedCount" class="muted"></span><button id="exportSelected" class="accent" data-i18n="exportSelected">Esporta selezionati HueForge</button><button id="exportAll" class="accent" data-i18n="exportAll">Esporta tutti HueForge</button><button id="exportCSV" data-i18n="csv">Esporta CSV</button><button id="backup" data-i18n="backup">Backup completo</button><label class="button quiet file-label"><span data-i18n="import">Importa JSON</span><input id="importFile" type="file" accept=".json,application/json"></label></div>
+  <div class="form library-filters"><div><label for="libSearch" data-i18n="search">Cerca marca, colore, HEX o lotto</label><input id="libSearch" type="search"></div><div><label for="libBrand" data-i18n="brand">Marca</label><select id="libBrand"></select></div><div><label for="libMaterial" data-i18n="material">Materiale</label><select id="libMaterial"></select></div><div><label for="libStatus" data-i18n="filter">Filtro</label><select id="libStatus"><option value="all" data-i18n="all">Tutti</option><option value="measured" data-i18n="measured">Misurati TD-1S</option><option value="imported" data-i18n="imported">Altre fonti</option></select></div><div><label for="libSort" data-i18n="sort">Ordina per</label><select id="libSort"><option value="name" data-i18n="sortName">Marca e nome</option><option value="tdAsc" data-i18n="sortTDAsc">TD crescente</option><option value="tdDesc" data-i18n="sortTDDesc">TD decrescente</option><option value="color" data-i18n="sortColor">Colore / tonalità</option><option value="recent" data-i18n="sortRecent">Ultima modifica</option></select></div></div>
+  <div class="actions library-actions"><label class="checkbox"><input id="selectAll" type="checkbox"><span data-i18n="selectVisible">Seleziona visibili</span></label><span id="selectedCount" class="muted"></span><span id="visibleCount" class="muted"></span><button id="clearSelection" class="quiet" data-i18n="clearSelection">Deseleziona tutti</button><button id="compareSelected" class="primary" data-i18n="compareSelected">Confronta selezionati</button><button id="exportSelected" class="accent" data-i18n="exportSelected">Esporta selezionati HueForge</button><button id="exportAll" class="accent" data-i18n="exportAll">Esporta tutti HueForge</button><button id="exportCSV" data-i18n="csv">Esporta CSV</button><button id="backup" data-i18n="backup">Backup completo</button><label class="button quiet file-label"><span data-i18n="import">Importa JSON</span><input id="importFile" type="file" accept=".json,application/json"></label></div>
   <div class="table-wrap"><table class="library-table"><thead><tr><th></th><th data-i18n="filament">Filamento</th><th data-i18n="spool">Lotto</th><th>TD (mm)</th><th>HEX</th><th data-i18n="source">Fonte</th><th data-i18n="actions">Azioni</th></tr></thead><tbody id="libRows"></tbody></table></div>
   <p class="muted" data-i18n="backupNote">Il backup completo include tutte le serie; il JSON HueForge contiene solo i profili scelti.</p>
  </div>
+ <section id="compareBox" class="panel" hidden>
+  <div class="section-head"><div><h2 data-i18n="compareTitle">Confronto filamenti selezionati</h2><p id="compareSummary" class="muted"></p></div><button id="closeCompare" class="quiet" data-i18n="closeCompare">Chiudi confronto</button></div>
+  <div class="table-wrap"><table class="comparison-table"><thead><tr><th data-i18n="filament">Filamento</th><th>HEX</th><th>TD (mm)</th><th data-i18n="compareBar">TD relativo al massimo</th><th data-i18n="reading">Letture</th><th data-i18n="source">Fonte</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+  <p class="muted" data-i18n="compareNote">Confronto dei TD finali salvati, non una simulazione di stampa o una misura di accuratezza. Include tutte le bobine selezionate, anche quelle non visibili con il filtro attuale.</p>
+ </section>
+ <section id="backupPanel" class="panel">
+  <h2 data-i18n="backupSettings">Backup e promemoria</h2>
+  <div class="backup-meta"><div><label data-i18n="backupLast">Ultima esportazione avviata</label><strong id="backupLastDate">—</strong></div><div id="backupStatusText" class="muted" role="status"></div></div>
+  <div class="form two"><div><label for="backupDays" data-i18n="backupDays">Promemoria (giorni, 0 = disattivato)</label><input id="backupDays" type="number" min="0" max="3650" step="1" value="7"></div><div class="align-end"><button id="saveBackupDays" class="quiet" data-i18n="saveReminder">Salva promemoria</button></div></div>
+  <p class="muted" data-i18n="backupVerify">La data indica l’avvio del download, non la verifica del file sul disco. Controlla che il JSON sia stato effettivamente scaricato. Promemoria e data rimangono in questo browser.</p>
+  <div class="actions"><button id="backupNow" data-i18n="backup">Backup completo</button></div>
+ </section>
 </section>
 <section id="page-catalog" class="page" hidden>
  <div class="section-title"><div><h2 data-i18n="catalog">Catalogo Anycubic</h2><p id="catalogSummary" class="muted"></p></div><a class="button quiet" href="./catalog.json" download="GioTD_catalog_Anycubic.json" data-i18n="downloadCatalog">Scarica catalogo JSON</a></div>
- <div class="panel"><div class="form two"><div><label for="catalogSearch" data-i18n="searchCatalog">Cerca colore o HEX</label><input id="catalogSearch" type="search"></div><div><label for="catalogFilter" data-i18n="family">Famiglia</label><select id="catalogFilter"></select></div></div><p id="catalogNotice" class="muted"></p><div id="catalogGrid" class="catalog-grid"></div></div>
+ <div class="panel"><div class="form two"><div><label for="catalogSearch" data-i18n="searchCatalog">Cerca colore o HEX</label><input id="catalogSearch" type="search"></div><div><label for="catalogFilter" data-i18n="family">Famiglia</label><select id="catalogFilter"></select></div></div><p id="catalogNotice" class="muted"></p><div class="actions contribution-actions"><a class="button quiet" href="https://github.com/gionatan76-droid/GioTD-Studio/issues/new?template=catalog.md" target="_blank" rel="noopener noreferrer" data-i18n="catalogSuggest">Proponi una correzione o un nuovo colore</a><span class="muted" data-i18n="publicIssueHint">La segnalazione su GitHub è pubblica e richiede un account; nessun dato della libreria viene allegato automaticamente.</span></div><div id="catalogGrid" class="catalog-grid"></div></div>
 </section>
 <section id="page-calibration" class="page" hidden>
  <div class="section-title"><div><h2 data-i18n="calibration">Calibrazione</h2><p class="muted" data-i18n="calSubtitle">Registro locale delle calibrazioni e delle misure di controllo.</p></div><button id="calBackup" data-i18n="backup">Backup completo</button></div>
@@ -154,8 +175,20 @@
 <section id="page-help" class="page" hidden>
  <div class="panel help"><h2 data-i18n="help">Guida</h2><div id="helpContent"></div></div>
 </section>
+<section id="page-about" class="page" hidden>
+ <div class="section-title"><div><h2 data-i18n="about">Informazioni</h2><p class="muted" data-i18n="aboutSubtitle">Progetto gratuito e indipendente · versione beta</p></div></div>
+ <section class="panel about-panel"><div class="section-head"><div><h2>GioTD Studio <span id="aboutVersion">0.3.0</span></h2><p id="updateStatus" class="muted" role="status"></p></div><div class="actions"><button id="checkUpdate" class="quiet" data-i18n="checkUpdate">Controlla aggiornamenti</button><button id="reloadApp" class="primary" hidden data-i18n="reloadApp">Ricarica applicazione</button></div></div>
+ <p data-i18n="updateNote" class="muted">Il controllo richiede solo il numero di versione pubblicato. Nessuna misura viene inviata. Salva il lavoro, esegui il backup e chiudi le altre schede prima di aggiornare.</p>
+ <h3 class="analysis-title" data-i18n="releaseNotes">Cronologia versioni</h3>
+ <div class="release"><strong>0.3.0 · beta</strong><p data-i18n="release030">Ricerca, filtri e ordinamento della libreria, confronto tra bobine, promemoria backup, controllo aggiornamenti, segnalazioni e pagina di presentazione.</p></div>
+ <div class="release"><strong>0.2.0 · beta</strong><p data-i18n="release020">Prima versione Web, RFID, statistiche e registro calibrazione; correzioni dei profili senza nuove misure.</p></div>
+ <h3 class="analysis-title" data-i18n="projectLinks">Progetto e segnalazioni</h3>
+ <div class="actions"><a class="button quiet" href="./presentation.html" data-i18n="projectPage">Presentazione</a><a class="button quiet" href="https://github.com/gionatan76-droid/GioTD-Studio" target="_blank" rel="noopener noreferrer" data-i18n="repository">Repository GitHub</a><a class="button quiet" href="https://github.com/gionatan76-droid/GioTD-Studio/issues/new?template=bug.md" target="_blank" rel="noopener noreferrer" data-i18n="reportBug">Segnala un problema</a></div>
+ <p class="muted" data-i18n="publicIssueHint">La segnalazione su GitHub è pubblica e richiede un account; nessun dato della libreria viene allegato automaticamente.</p>
+ </section>
+</section>
 </main>
-<footer><span data-i18n="footer">Progetto indipendente. Non affiliato a Anycubic, HueForge o al produttore del TD-1S.</span><span data-i18n="privacy">Dati delle misure conservati localmente.</span></footer>
-<script type="module" src="./app.js"></script>
+<footer><span data-i18n="footer">Progetto indipendente. Non affiliato a Anycubic, HueForge o al produttore del TD-1S.</span><span data-i18n="privacy">Dati delle misure conservati localmente.</span><a href="./presentation.html" data-i18n="projectPage">Presentazione del progetto</a></footer>
+<script type="module" src="./app.js?v=0.3.0"></script>
 </body>
 </html>

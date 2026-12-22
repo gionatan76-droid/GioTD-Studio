@@ -1,5 +1,5 @@
 /** Pure data and measurement logic. No DOM, network or serial permissions. */
-export const VERSION='0.2.0';
+export const VERSION='0.3.0';
 export const KEY='giotd-studio-v1';
 export const uid=()=>globalThis.crypto?.randomUUID?.()??'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.floor(Math.random()*16);return (c==='x'?r:(r&3|8)).toString(16)});
 export const now=()=>new Date().toISOString();
@@ -107,3 +107,32 @@ export function calibrationStatus(log,today=localDate()){
 export function backupExport(records,calibration=emptyCalibration()){return {application:'GioTD Studio',schema:'giotd-studio-v1',version:VERSION,exportedAt:now(),records:clone(records),calibration:clone(calibration)}}
 const escCSV=x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 export function csvExport(records){const rows=[['Brand','Material','Family','Filament','Spool','Final TD','TD method','Final HEX','Color method','Session','Reading','End','TD','HEX','Date']];for(const x of records){const base=[x.brand,x.material,x.family,x.name,x.spool,x.td,x.tdMethod,x.hex,x.colorMethod];if(!x.sessions.length)rows.push(base);for(const s of x.sessions)s.readings.forEach((v,i)=>rows.push([...base,s.id,i+1,v.end,v.td,v.hex,v.date]));}return '\uFEFF'+rows.map(r=>r.map(escCSV).join(';')).join('\r\n')}
+
+// Library-only tools; never mutate source records.
+const folded=v=>String(v??'').trim().toLowerCase();
+function colorOrder(value){
+ const rgb=channels(value); if(!rgb)return [2,0,0,0];
+ const [r,g,b]=rgb.map(v=>v/255),max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min,l=(max+min)/2;
+ if(delta<.035)return [0,l,0,0];
+ let h=max===r?(g-b)/delta:max===g?(b-r)/delta+2:(r-g)/delta+4;
+ h=(h+6)%6;return [1,h,l,delta];
+}
+function compareColor(a,b){const x=colorOrder(a.hex),y=colorOrder(b.hex);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0}
+export function filterLibrary(records,{query='',brand='',material='',status='all',sort='name',language='it'}={}){
+ const q=folded(query),br=folded(brand),mat=folded(material);
+ const result=records.filter(r=>(!q||folded([r.brand,r.family,r.material,r.name,r.spool,r.hex,r.rfidHex,...(r.catalogCodes||[])].join(' ')).includes(q))&&(!br||folded(r.brand)===br)&&(!mat||folded(r.material)===mat)&&(status==='all'||status==='measured'&&r.source==='TD-1S'||status==='imported'&&r.source!=='TD-1S'));
+ const name=(a,b)=>[a.brand,a.name,a.spool].join(' ').localeCompare([b.brand,b.name,b.spool].join(' '),language,{numeric:true,sensitivity:'base'});
+ return result.sort((a,b)=>(sort==='tdAsc'?a.td-b.td:sort==='tdDesc'?b.td-a.td:sort==='color'?compareColor(a,b):sort==='recent'?String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')):0)||name(a,b));
+}
+export function backupStatus(last,changed,days,hasData,today=now()){
+ const ts=Date.parse(today),l=Date.parse(last),c=Date.parse(changed);
+ const validLast=Number.isFinite(l)&&l<=ts;
+ const age=validLast?Math.floor((ts-l)/86400000):null;
+ const modified=Number.isFinite(c)&&(!validLast||c>l);
+ return {last:validLast?last:'',age,modified,due:!!hasData&&days>0&&(!validLast||age>=days||modified),enabled:days>0};
+}
+export function newerVersion(candidate,current=VERSION){
+ if(!/^\d+\.\d+\.\d+$/.test(candidate||'')||!/^\d+\.\d+\.\d+$/.test(current||''))return false;
+ const a=candidate.split('.').map(Number),b=current.split('.').map(Number);
+ for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i]}return false;
+}

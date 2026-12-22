@@ -29,3 +29,17 @@
 @media(max-width:600px){.color-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}.match-row{flex-wrap:wrap}.td-chart text{font-size:15px}}
 .cal-due{color:var(--warn)}
 @media(max-height:800px){.result{position:static}}
+
+/* v0.3 library and project information */
+.notice-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice-row button{font-size:12px;min-height:30px}
+.library-filters{grid-template-columns:minmax(180px,1.6fr) repeat(4,minmax(110px,1fr))}
+.backup-meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.backup-meta strong{font-size:18px;font-variant-numeric:tabular-nums}.backup-meta .due{color:var(--warn)}
+.comparison-table td:first-child{min-width:170px;max-width:320px;white-space:normal;overflow-wrap:anywhere}
+.compare-track{width:clamp(100px,20vw,260px);height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.compare-fill{height:100%;background:var(--primary);min-width:1px}
+.contribution-actions{margin-top:12px}.release{padding:10px 0;border-bottom:1px solid var(--line)}.release p{margin-top:4px;color:var(--muted)}
+.about-panel{max-width:1000px}.about-panel .muted{margin:8px 0}
+@media(max-width:900px){.library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.library-filters>div:first-child{grid-column:span 2}}
+@media(max-width:600px){.library-filters{grid-template-columns:1fr}.library-filters>div:first-child{grid-column:span 1}}
